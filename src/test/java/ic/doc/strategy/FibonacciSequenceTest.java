@@ -41,4 +41,10 @@ public class FibonacciSequenceTest {
     sequenceTester.matchSequence(beginsWith(1, 1, 2, 3, 5));
   }
 
+  @Test
+  public void givesExceptionOnIteratorRemoval() {
+
+    sequenceTester.checkIteratorRemove();
+  }
+
 }

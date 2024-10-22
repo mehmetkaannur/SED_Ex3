@@ -36,7 +36,13 @@ public class TriangleNumbersSequenceTest {
 
   @Test
   public void canBeIteratedThrough() {
+
     sequenceTester.matchSequence(beginsWith(1, 3, 6, 10, 15));
   }
 
+  @Test
+  public void givesExceptionOnIteratorRemoval() {
+
+    sequenceTester.checkIteratorRemove();
+  }
 }
