@@ -6,11 +6,13 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.core.Is.is;
 import static org.junit.Assert.fail;
 
+import ic.doc.templatemethod.TemplateMethodTester;
 import org.junit.Test;
 
 public class FibonacciSequenceTest {
   final FibonacciCalculator fibCalculator = new FibonacciCalculator();
   final Sequence sequence = new Sequence(fibCalculator);
+  final StrategyTester sequenceTester = new StrategyTester(sequence);
 
   @Test
   public void definesFirstTwoTermsToBeOne() {
@@ -30,17 +32,13 @@ public class FibonacciSequenceTest {
   @Test
   public void isUndefinedForNegativeIndices() {
 
-    try {
-      sequence.term(-1);
-      fail("should have thrown exception");
-    } catch (IllegalArgumentException e) {
-      assertThat(e.getMessage(), containsString("Not defined for indices < 0"));
-    }
+    sequenceTester.checkNegativeIndices();
   }
 
   @Test
   public void canBeIteratedThrough() {
-    assertThat(sequence, beginsWith(1, 1, 2, 3, 5));
+
+    sequenceTester.matchSequence(beginsWith(1, 1, 2, 3, 5));
   }
 
 }
