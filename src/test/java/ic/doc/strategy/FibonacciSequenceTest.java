@@ -9,8 +9,8 @@ import static org.junit.Assert.fail;
 import org.junit.Test;
 
 public class FibonacciSequenceTest {
-
-  final FibonacciSequence sequence = new FibonacciSequence();
+  final FibonacciCalculator fibCalculator = new FibonacciCalculator();
+  final Sequence sequence = new Sequence(fibCalculator);
 
   @Test
   public void definesFirstTwoTermsToBeOne() {

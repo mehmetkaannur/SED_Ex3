@@ -9,8 +9,8 @@ import static org.junit.Assert.fail;
 import org.junit.Test;
 
 public class TriangleNumbersSequenceTest {
-
-  final TriangleNumbersSequence sequence = new TriangleNumbersSequence();
+  final TriangleNumbersCalculator triangleCalculator = new TriangleNumbersCalculator();
+  final Sequence sequence = new Sequence(triangleCalculator);
 
   @Test
   public void definesFirstTermToBeOne() {

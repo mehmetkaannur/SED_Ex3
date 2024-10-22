@@ -2,16 +2,19 @@ package ic.doc.strategy;
 
 import java.util.Iterator;
 
-public class FibonacciSequence implements Iterable<Integer> {
+public class Sequence implements Iterable<Integer> {
+
+  private final TermCalculator calculator;
+
+  public Sequence(TermCalculator calculator) {
+    this.calculator = calculator;
+  }
 
   public int term(int i) {
     if (i < 0) {
       throw new IllegalArgumentException("Not defined for indices < 0");
     }
-    if (i < 2) {
-      return 1;
-    }
-    return term(i - 1) + term(i - 2);
+    return calculator.term(i);
   }
 
   public Iterator<Integer> iterator() {
