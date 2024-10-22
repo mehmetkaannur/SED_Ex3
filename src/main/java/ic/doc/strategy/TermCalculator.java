@@ -1,5 +1,5 @@
 package ic.doc.strategy;
 
 public interface TermCalculator {
-  public int term(int i);
+  int term(int i);
 }
